@@ -1,0 +1,6 @@
+{
+  "name": "meetly-api-reference",
+  "private": true,
+  "scripts": { "start": "node server.cjs" },
+  "dependencies": { "json-server": "0.17.4" }
+}
