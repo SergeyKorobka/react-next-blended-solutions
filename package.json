@@ -1,0 +1,33 @@
+{
+  "name": "meetly",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "server": "node server/server.cjs"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^7.0.3",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.69.0",
+    "modern-normalize": "^3.0.1",
+    "next": "16.4.5",
+    "nuqs": "^2.10.2",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-hook-form": "^7.91.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.5",
+    "json-server": "0.17.4",
+    "typescript": "^5"
+  }
+}
