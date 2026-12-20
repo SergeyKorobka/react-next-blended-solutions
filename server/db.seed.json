@@ -1,0 +1,566 @@
+{
+  "categories": [
+    {
+      "id": "frontend",
+      "name": "Frontend"
+    },
+    {
+      "id": "backend",
+      "name": "Backend"
+    },
+    {
+      "id": "ai",
+      "name": "AI / ML"
+    },
+    {
+      "id": "devops",
+      "name": "DevOps"
+    },
+    {
+      "id": "design",
+      "name": "Дизайн"
+    },
+    {
+      "id": "career",
+      "name": "Карʼєра"
+    }
+  ],
+  "meetups": [
+    {
+      "id": "m-01",
+      "title": "React 19 на практиці: Actions і нові хуки",
+      "description": "Розберемо Form Actions, useActionState і useOptimistic на живому прикладі. Покажемо, як нові API спрощують роботу з формами й запитами.",
+      "category": "frontend",
+      "format": "online",
+      "city": null,
+      "address": null,
+      "link": "https://meet.example.com/m-01",
+      "date": "2027-03-04",
+      "time": "19:00",
+      "durationMin": 90,
+      "price": 0,
+      "capacity": 300,
+      "seatsLeft": 124,
+      "speaker": {
+        "name": "Олена Коваль",
+        "role": "Senior Frontend Engineer",
+        "avatar": "/images/avatars/olena-koval.webp"
+      },
+      "coverImage": "/images/covers/m-01.webp",
+      "tags": [
+        "react",
+        "hooks"
+      ],
+      "createdAt": "2027-01-01T10:00:00.000Z"
+    },
+    {
+      "id": "m-02",
+      "title": "TypeScript без болю: типи, які допомагають",
+      "description": "Як описувати дані так, щоб редактор ловив помилки замість вас. Union-типи, узагальнення й службові типи на прикладах з реальних проєктів.",
+      "category": "frontend",
+      "format": "offline",
+      "city": "Київ",
+      "address": "вул. Велика Васильківська, 72",
+      "link": null,
+      "date": "2027-03-11",
+      "time": "18:30",
+      "durationMin": 120,
+      "price": 200,
+      "capacity": 60,
+      "seatsLeft": 12,
+      "speaker": {
+        "name": "Андрій Мельник",
+        "role": "Frontend Lead",
+        "avatar": "/images/avatars/andrii-melnyk.webp"
+      },
+      "coverImage": "/images/covers/m-02.webp",
+      "tags": [
+        "typescript"
+      ],
+      "createdAt": "2027-01-02T10:00:00.000Z"
+    },
+    {
+      "id": "m-03",
+      "title": "LLM у продукті: від прототипу до продакшну",
+      "description": "Чому демо з чат-ботом працює, а продукт — ні. Говоримо про оцінювання відповідей, вартість запитів і захист від галюцинацій.",
+      "category": "ai",
+      "format": "offline",
+      "city": "Львів",
+      "address": "вул. Городоцька, 36",
+      "link": null,
+      "date": "2027-03-18",
+      "time": "19:00",
+      "durationMin": 120,
+      "price": 350,
+      "capacity": 80,
+      "seatsLeft": 0,
+      "speaker": {
+        "name": "Ірина Бондар",
+        "role": "ML Engineer",
+        "avatar": "/images/avatars/iryna-bondar.webp"
+      },
+      "coverImage": "/images/covers/m-03.webp",
+      "tags": [
+        "llm",
+        "product"
+      ],
+      "createdAt": "2027-01-03T10:00:00.000Z"
+    },
+    {
+      "id": "m-04",
+      "title": "Node.js і черги: як не втратити жодного повідомлення",
+      "description": "Черги повідомлень на практиці: повторні спроби, ідемпотентність і моніторинг. Наприкінці — розбір типових аварій.",
+      "category": "backend",
+      "format": "online",
+      "city": null,
+      "address": null,
+      "link": "https://meet.example.com/m-04",
+      "date": "2027-03-20",
+      "time": "11:00",
+      "durationMin": 90,
+      "price": 0,
+      "capacity": 500,
+      "seatsLeft": 311,
+      "speaker": {
+        "name": "Тарас Шевчук",
+        "role": "Backend Engineer",
+        "avatar": "/images/avatars/taras-shevchuk.webp"
+      },
+      "coverImage": "/images/covers/m-04.webp",
+      "tags": [
+        "nodejs",
+        "queues"
+      ],
+      "createdAt": "2027-01-04T10:00:00.000Z"
+    },
+    {
+      "id": "m-05",
+      "title": "Дизайн-системи для розробників",
+      "description": "Як читати дизайн-систему, працювати з токенами й не ламати компоненти. Зустріч для тих, хто пише інтерфейси.",
+      "category": "design",
+      "format": "offline",
+      "city": "Харків",
+      "address": "вул. Сумська, 10",
+      "link": null,
+      "date": "2027-03-25",
+      "time": "18:00",
+      "durationMin": 90,
+      "price": 0,
+      "capacity": 50,
+      "seatsLeft": 8,
+      "speaker": {
+        "name": "Марія Литвин",
+        "role": "Product Designer",
+        "avatar": "/images/avatars/mariia-lytvyn.webp"
+      },
+      "coverImage": "/images/covers/m-05.webp",
+      "tags": [
+        "design-system",
+        "ui"
+      ],
+      "createdAt": "2027-01-05T10:00:00.000Z"
+    },
+    {
+      "id": "m-06",
+      "title": "Docker для фронтендера за один вечір",
+      "description": "Збираємо образ для вебзастосунку, налаштовуємо docker compose і запускаємо проєкт однією командою.",
+      "category": "devops",
+      "format": "online",
+      "city": null,
+      "address": null,
+      "link": "https://meet.example.com/m-06",
+      "date": "2027-04-01",
+      "time": "19:00",
+      "durationMin": 120,
+      "price": 200,
+      "capacity": 200,
+      "seatsLeft": 47,
+      "speaker": {
+        "name": "Олег Ткаченко",
+        "role": "DevOps Engineer",
+        "avatar": "/images/avatars/oleh-tkachenko.webp"
+      },
+      "coverImage": "/images/covers/m-06.webp",
+      "tags": [
+        "docker"
+      ],
+      "createdAt": "2027-01-06T10:00:00.000Z"
+    },
+    {
+      "id": "m-07",
+      "title": "Перша робота в IT: резюме, портфоліо, співбесіда",
+      "description": "Рекрутерка розповість, що насправді дивляться в резюме джуніора, і разом розберемо три реальні портфоліо.",
+      "category": "career",
+      "format": "online",
+      "city": null,
+      "address": null,
+      "link": "https://meet.example.com/m-07",
+      "date": "2027-04-03",
+      "time": "12:00",
+      "durationMin": 90,
+      "price": 0,
+      "capacity": 1000,
+      "seatsLeft": 540,
+      "speaker": {
+        "name": "Наталія Кравець",
+        "role": "Tech Recruiter",
+        "avatar": "/images/avatars/nataliia-kravets.webp"
+      },
+      "coverImage": "/images/covers/m-07.webp",
+      "tags": [
+        "career",
+        "junior"
+      ],
+      "createdAt": "2027-01-07T10:00:00.000Z"
+    },
+    {
+      "id": "m-08",
+      "title": "Next.js App Router: серверні компоненти без магії",
+      "description": "Що рендериться на сервері, а що в браузері, і чому це важливо. Розбираємо маршрути, лейаути й отримання даних.",
+      "category": "frontend",
+      "format": "offline",
+      "city": "Дніпро",
+      "address": "просп. Дмитра Яворницького, 50",
+      "link": null,
+      "date": "2027-04-08",
+      "time": "18:30",
+      "durationMin": 120,
+      "price": 350,
+      "capacity": 70,
+      "seatsLeft": 23,
+      "speaker": {
+        "name": "Дмитро Савчук",
+        "role": "Fullstack Developer",
+        "avatar": "/images/avatars/dmytro-savchuk.webp"
+      },
+      "coverImage": "/images/covers/m-08.webp",
+      "tags": [
+        "nextjs",
+        "react"
+      ],
+      "createdAt": "2027-01-08T10:00:00.000Z"
+    },
+    {
+      "id": "m-09",
+      "title": "Промпт-інженерія для розробників",
+      "description": "Як писати запити до моделей, які дають стабільний результат. Структура промпту, приклади й перевірка відповідей у коді.",
+      "category": "ai",
+      "format": "online",
+      "city": null,
+      "address": null,
+      "link": "https://meet.example.com/m-09",
+      "date": "2027-04-10",
+      "time": "18:00",
+      "durationMin": 90,
+      "price": 200,
+      "capacity": 400,
+      "seatsLeft": 0,
+      "speaker": {
+        "name": "Юлія Гнатюк",
+        "role": "AI Engineer",
+        "avatar": "/images/avatars/yuliia-hnatiuk.webp"
+      },
+      "coverImage": "/images/covers/m-09.webp",
+      "tags": [
+        "prompting",
+        "llm"
+      ],
+      "createdAt": "2027-01-09T10:00:00.000Z"
+    },
+    {
+      "id": "m-10",
+      "title": "PostgreSQL: індекси, які справді працюють",
+      "description": "Читаємо план запиту, обираємо тип індексу й прискорюємо повільні запити на живій базі.",
+      "category": "backend",
+      "format": "offline",
+      "city": "Київ",
+      "address": "вул. Антоновича, 52",
+      "link": null,
+      "date": "2027-04-15",
+      "time": "19:00",
+      "durationMin": 120,
+      "price": 500,
+      "capacity": 40,
+      "seatsLeft": 5,
+      "speaker": {
+        "name": "Віктор Поліщук",
+        "role": "Database Engineer",
+        "avatar": "/images/avatars/viktor-polishchuk.webp"
+      },
+      "coverImage": "/images/covers/m-10.webp",
+      "tags": [
+        "postgresql",
+        "sql"
+      ],
+      "createdAt": "2027-01-10T10:00:00.000Z"
+    },
+    {
+      "id": "m-11",
+      "title": "Figma → код: як передавати макети без втрат",
+      "description": "Домовляємося про відступи, стани й адаптивність до того, як почалась розробка. Чек-лист передачі макета від дизайнера.",
+      "category": "design",
+      "format": "online",
+      "city": null,
+      "address": null,
+      "link": "https://meet.example.com/m-11",
+      "date": "2027-04-17",
+      "time": "11:00",
+      "durationMin": 90,
+      "price": 0,
+      "capacity": 300,
+      "seatsLeft": 188,
+      "speaker": {
+        "name": "Катерина Мороз",
+        "role": "UI Designer",
+        "avatar": "/images/avatars/kateryna-moroz.webp"
+      },
+      "coverImage": "/images/covers/m-11.webp",
+      "tags": [
+        "figma",
+        "handoff"
+      ],
+      "createdAt": "2027-01-11T10:00:00.000Z"
+    },
+    {
+      "id": "m-12",
+      "title": "CI/CD на GitHub Actions: від push до продакшну",
+      "description": "Налаштовуємо перевірки, збірку й деплой для вебзастосунку. Секрети, кеш залежностей і захист гілок.",
+      "category": "devops",
+      "format": "offline",
+      "city": "Одеса",
+      "address": "вул. Дерибасівська, 14",
+      "link": null,
+      "date": "2027-04-22",
+      "time": "18:30",
+      "durationMin": 120,
+      "price": 200,
+      "capacity": 60,
+      "seatsLeft": 31,
+      "speaker": {
+        "name": "Артем Кузьменко",
+        "role": "Platform Engineer",
+        "avatar": "/images/avatars/artem-kuzmenko.webp"
+      },
+      "coverImage": "/images/covers/m-12.webp",
+      "tags": [
+        "ci-cd",
+        "github"
+      ],
+      "createdAt": "2027-01-12T10:00:00.000Z"
+    },
+    {
+      "id": "m-13",
+      "title": "Доступність вебзастосунків: чек-лист на кожен день",
+      "description": "Клавіатура, контраст, підписи полів і читачі екрана. Перевіряємо реальний інтерфейс і виправляємо помилки разом.",
+      "category": "frontend",
+      "format": "online",
+      "city": null,
+      "address": null,
+      "link": "https://meet.example.com/m-13",
+      "date": "2027-04-29",
+      "time": "19:00",
+      "durationMin": 60,
+      "price": 0,
+      "capacity": 250,
+      "seatsLeft": 97,
+      "speaker": {
+        "name": "Софія Павленко",
+        "role": "Accessibility Specialist",
+        "avatar": "/images/avatars/sofiia-pavlenko.webp"
+      },
+      "coverImage": "/images/covers/m-13.webp",
+      "tags": [
+        "a11y"
+      ],
+      "createdAt": "2027-01-13T10:00:00.000Z"
+    },
+    {
+      "id": "m-14",
+      "title": "Векторні бази даних і RAG простими словами",
+      "description": "Як навчити модель відповідати за вашими документами. Ембединги, пошук схожих фрагментів і типові пастки.",
+      "category": "ai",
+      "format": "offline",
+      "city": "Київ",
+      "address": "вул. Велика Васильківська, 72",
+      "link": null,
+      "date": "2027-05-06",
+      "time": "19:00",
+      "durationMin": 120,
+      "price": 350,
+      "capacity": 90,
+      "seatsLeft": 14,
+      "speaker": {
+        "name": "Максим Руденко",
+        "role": "Data Scientist",
+        "avatar": "/images/avatars/maksym-rudenko.webp"
+      },
+      "coverImage": "/images/covers/m-14.webp",
+      "tags": [
+        "rag",
+        "vector-db"
+      ],
+      "createdAt": "2027-01-14T10:00:00.000Z"
+    },
+    {
+      "id": "m-15",
+      "title": "REST чи GraphQL: як обрати API для проєкту",
+      "description": "Порівнюємо підходи на одному застосунку: кешування, помилки, версіонування й зручність для фронтенду.",
+      "category": "backend",
+      "format": "online",
+      "city": null,
+      "address": null,
+      "link": "https://meet.example.com/m-15",
+      "date": "2027-05-08",
+      "time": "12:00",
+      "durationMin": 90,
+      "price": 0,
+      "capacity": 400,
+      "seatsLeft": 0,
+      "speaker": {
+        "name": "Богдан Іваненко",
+        "role": "Software Architect",
+        "avatar": "/images/avatars/bohdan-ivanenko.webp"
+      },
+      "coverImage": "/images/covers/m-15.webp",
+      "tags": [
+        "api",
+        "graphql"
+      ],
+      "createdAt": "2027-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "m-16",
+      "title": "Як рости від Junior до Middle за рік",
+      "description": "Що змінюється в задачах і відповідальності, як просити фідбек і будувати план розвитку разом з менеджером.",
+      "category": "career",
+      "format": "offline",
+      "city": "Львів",
+      "address": "вул. Городоцька, 36",
+      "link": null,
+      "date": "2027-05-13",
+      "time": "18:30",
+      "durationMin": 90,
+      "price": 200,
+      "capacity": 100,
+      "seatsLeft": 42,
+      "speaker": {
+        "name": "Олександра Зінченко",
+        "role": "Engineering Manager",
+        "avatar": "/images/avatars/oleksandra-zinchenko.webp"
+      },
+      "coverImage": "/images/covers/m-16.webp",
+      "tags": [
+        "career",
+        "growth"
+      ],
+      "createdAt": "2027-01-16T10:00:00.000Z"
+    },
+    {
+      "id": "m-17",
+      "title": "Мікроанімації в інтерфейсі: коли рух допомагає",
+      "description": "Розбираємо, де анімація пояснює, а де відволікає. Тривалості, криві й повага до налаштувань зменшення руху.",
+      "category": "design",
+      "format": "online",
+      "city": null,
+      "address": null,
+      "link": "https://meet.example.com/m-17",
+      "date": "2027-05-15",
+      "time": "18:00",
+      "durationMin": 60,
+      "price": 0,
+      "capacity": 300,
+      "seatsLeft": 210,
+      "speaker": {
+        "name": "Анна Ткач",
+        "role": "Motion Designer",
+        "avatar": "/images/avatars/anna-tkach.webp"
+      },
+      "coverImage": "/images/covers/m-17.webp",
+      "tags": [
+        "motion",
+        "ui"
+      ],
+      "createdAt": "2027-01-17T10:00:00.000Z"
+    },
+    {
+      "id": "m-18",
+      "title": "Kubernetes: перший кластер без страху",
+      "description": "Піднімаємо локальний кластер, деплоїмо застосунок і розбираємося з подами, сервісами й конфігурацією.",
+      "category": "devops",
+      "format": "offline",
+      "city": "Харків",
+      "address": "вул. Сумська, 10",
+      "link": null,
+      "date": "2027-05-20",
+      "time": "18:00",
+      "durationMin": 150,
+      "price": 500,
+      "capacity": 40,
+      "seatsLeft": 9,
+      "speaker": {
+        "name": "Роман Олійник",
+        "role": "Site Reliability Engineer",
+        "avatar": "/images/avatars/roman-oliinyk.webp"
+      },
+      "coverImage": "/images/covers/m-18.webp",
+      "tags": [
+        "kubernetes"
+      ],
+      "createdAt": "2027-01-18T10:00:00.000Z"
+    },
+    {
+      "id": "m-19",
+      "title": "Автентифікація: куки, сесії й токени",
+      "description": "Як працює вхід у вебзастосунок і де зберігати сесію. httpOnly-куки, CSRF і вихід з усіх пристроїв.",
+      "category": "backend",
+      "format": "offline",
+      "city": "Дніпро",
+      "address": "просп. Дмитра Яворницького, 50",
+      "link": null,
+      "date": "2027-05-27",
+      "time": "19:00",
+      "durationMin": 120,
+      "price": 350,
+      "capacity": 60,
+      "seatsLeft": 18,
+      "speaker": {
+        "name": "Павло Семенко",
+        "role": "Security Engineer",
+        "avatar": "/images/avatars/pavlo-semenko.webp"
+      },
+      "coverImage": "/images/covers/m-19.webp",
+      "tags": [
+        "auth",
+        "security"
+      ],
+      "createdAt": "2027-01-19T10:00:00.000Z"
+    },
+    {
+      "id": "m-20",
+      "title": "Компʼютерний зір у реальних проєктах",
+      "description": "Від розпізнавання об'єктів до контролю якості на виробництві. Які моделі обрати й скільки даних справді потрібно.",
+      "category": "ai",
+      "format": "online",
+      "city": null,
+      "address": null,
+      "link": "https://meet.example.com/m-20",
+      "date": "2027-06-03",
+      "time": "19:00",
+      "durationMin": 90,
+      "price": 200,
+      "capacity": 350,
+      "seatsLeft": 77,
+      "speaker": {
+        "name": "Вероніка Лисенко",
+        "role": "Computer Vision Engineer",
+        "avatar": "/images/avatars/veronika-lysenko.webp"
+      },
+      "coverImage": "/images/covers/m-20.webp",
+      "tags": [
+        "computer-vision"
+      ],
+      "createdAt": "2027-01-20T10:00:00.000Z"
+    }
+  ],
+  "registrations": []
+}
