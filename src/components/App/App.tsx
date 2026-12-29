@@ -66,7 +66,7 @@ export function App() {
     loadMeetups();
   }, [query, category, sort]);
 
-  const visibleMeetups = showSaved
+  const filteredMeetups = showSaved
     ? meetups.filter((meetup) => savedIds.includes(meetup.id))
     : meetups;
 
@@ -145,16 +145,16 @@ export function App() {
         />
         {isLoading && <Loader />}
         {isError && <ErrorMessage />}
-        {!isLoading && !isError && visibleMeetups.length > 0 && (
+        {!isLoading && !isError && filteredMeetups.length > 0 && (
           <MeetupList
-            meetups={visibleMeetups}
+            meetups={filteredMeetups}
             savedIds={savedIds}
             joinedIds={joinedIds}
             onToggleSave={toggleSave}
             onOpen={setSelectedId}
           />
         )}
-        {!isLoading && !isError && visibleMeetups.length === 0 && (
+        {!isLoading && !isError && filteredMeetups.length === 0 && (
           <EmptyState
             title="Нічого не знайдено"
             text="Спробуйте інший запит чи категорію або вимкніть фільтр «Лише збережені»."

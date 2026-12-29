@@ -28,7 +28,7 @@ export function MeetupCard({
         <img
           className={styles.image}
           src={meetup.coverImage}
-          alt=""
+          alt={meetup.title}
           loading="lazy"
         />
         {isSoldOut && <span className={styles.badge}>Sold out</span>}
@@ -66,7 +66,7 @@ export function MeetupCard({
             <img
               className={styles.avatar}
               src={meetup.speaker.avatar}
-              alt=""
+              alt={meetup.speaker.name}
               width={36}
               height={36}
               loading="lazy"

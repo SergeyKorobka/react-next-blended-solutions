@@ -74,7 +74,11 @@ export function MeetupDetails({ meetupId, onRegistered }: MeetupDetailsProps) {
 
   return (
     <article>
-      <img className={styles.cover} src={meetup.coverImage} alt="" />
+      <img
+        className={styles.cover}
+        src={meetup.coverImage}
+        alt={meetup.title}
+      />
       <div className={styles.content}>
         <p className={styles.date}>{formatDate(meetup.date, meetup.time)}</p>
         <h2 className={styles.title}>{meetup.title}</h2>
@@ -107,7 +111,7 @@ export function MeetupDetails({ meetupId, onRegistered }: MeetupDetailsProps) {
             <img
               className={styles.avatar}
               src={meetup.speaker.avatar}
-              alt=""
+              alt={meetup.speaker.name}
               width={56}
               height={56}
             />
