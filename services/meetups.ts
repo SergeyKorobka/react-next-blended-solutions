@@ -9,7 +9,9 @@ type ErrorResponse = {
   message?: string;
 };
 
-export async function getMeetups(query: MeetupsQuery) {
+export async function getMeetups(
+  query: MeetupsQuery,
+): Promise<MeetupsResponse> {
   const searchParams = new URLSearchParams();
 
   if (query.search) {
@@ -36,7 +38,7 @@ export async function getMeetups(query: MeetupsQuery) {
   return data;
 }
 
-export async function getMeetupById(id: string) {
+export async function getMeetupById(id: string): Promise<Meetup | null> {
   const res = await fetch(`${process.env.API_URL}/meetups/${id}`, {
     headers: { Authorization: `Bearer ${process.env.API_TOKEN}` },
   });
@@ -53,7 +55,7 @@ export async function getMeetupById(id: string) {
   return meetup;
 }
 
-export async function createMeetup(payload: MeetupPayload) {
+export async function createMeetup(payload: MeetupPayload): Promise<Meetup> {
   const res = await fetch(`${process.env.API_URL}/meetups`, {
     method: "POST",
     headers: {

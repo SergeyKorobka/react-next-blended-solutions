@@ -19,7 +19,7 @@ export function MeetupCard({ meetup }: MeetupCardProps) {
         <img
           className={styles.image}
           src={meetup.coverImage}
-          alt=""
+          alt={meetup.title}
           loading="lazy"
         />
         {isSoldOut && <span className={styles.badge}>Sold out</span>}

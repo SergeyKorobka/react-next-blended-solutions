@@ -25,7 +25,11 @@ export function MeetupDetails({ meetup }: MeetupDetailsProps) {
         Усі мітапи
       </Link>
       {/* eslint-disable-next-line @next/next/no-img-element -- next/image підключимо на занятті 04 */}
-      <img className={styles.cover} src={meetup.coverImage} alt="" />
+      <img
+        className={styles.cover}
+        src={meetup.coverImage}
+        alt={meetup.title}
+      />
       <div className={styles.content}>
         <p className={styles.date}>{formatDate(meetup.date, meetup.time)}</p>
         <h1 className={styles.title}>{meetup.title}</h1>
@@ -59,7 +63,7 @@ export function MeetupDetails({ meetup }: MeetupDetailsProps) {
             <img
               className={styles.avatar}
               src={meetup.speaker.avatar}
-              alt=""
+              alt={meetup.speaker.name}
               width={56}
               height={56}
             />
