@@ -47,10 +47,7 @@
         "avatar": "/images/avatars/olena-koval.webp"
       },
       "coverImage": "/images/covers/m-01.webp",
-      "tags": [
-        "react",
-        "hooks"
-      ],
+      "tags": ["react", "hooks"],
       "createdAt": "2027-01-01T10:00:00.000Z"
     },
     {
@@ -74,9 +71,7 @@
         "avatar": "/images/avatars/andrii-melnyk.webp"
       },
       "coverImage": "/images/covers/m-02.webp",
-      "tags": [
-        "typescript"
-      ],
+      "tags": ["typescript"],
       "createdAt": "2027-01-02T10:00:00.000Z"
     },
     {
@@ -100,10 +95,7 @@
         "avatar": "/images/avatars/iryna-bondar.webp"
       },
       "coverImage": "/images/covers/m-03.webp",
-      "tags": [
-        "llm",
-        "product"
-      ],
+      "tags": ["llm", "product"],
       "createdAt": "2027-01-03T10:00:00.000Z"
     },
     {
@@ -127,10 +119,7 @@
         "avatar": "/images/avatars/taras-shevchuk.webp"
       },
       "coverImage": "/images/covers/m-04.webp",
-      "tags": [
-        "nodejs",
-        "queues"
-      ],
+      "tags": ["nodejs", "queues"],
       "createdAt": "2027-01-04T10:00:00.000Z"
     },
     {
@@ -154,10 +143,7 @@
         "avatar": "/images/avatars/mariia-lytvyn.webp"
       },
       "coverImage": "/images/covers/m-05.webp",
-      "tags": [
-        "design-system",
-        "ui"
-      ],
+      "tags": ["design-system", "ui"],
       "createdAt": "2027-01-05T10:00:00.000Z"
     },
     {
@@ -181,9 +167,7 @@
         "avatar": "/images/avatars/oleh-tkachenko.webp"
       },
       "coverImage": "/images/covers/m-06.webp",
-      "tags": [
-        "docker"
-      ],
+      "tags": ["docker"],
       "createdAt": "2027-01-06T10:00:00.000Z"
     },
     {
@@ -207,10 +191,7 @@
         "avatar": "/images/avatars/nataliia-kravets.webp"
       },
       "coverImage": "/images/covers/m-07.webp",
-      "tags": [
-        "career",
-        "junior"
-      ],
+      "tags": ["career", "junior"],
       "createdAt": "2027-01-07T10:00:00.000Z"
     },
     {
@@ -234,10 +215,7 @@
         "avatar": "/images/avatars/dmytro-savchuk.webp"
       },
       "coverImage": "/images/covers/m-08.webp",
-      "tags": [
-        "nextjs",
-        "react"
-      ],
+      "tags": ["nextjs", "react"],
       "createdAt": "2027-01-08T10:00:00.000Z"
     },
     {
@@ -261,10 +239,7 @@
         "avatar": "/images/avatars/yuliia-hnatiuk.webp"
       },
       "coverImage": "/images/covers/m-09.webp",
-      "tags": [
-        "prompting",
-        "llm"
-      ],
+      "tags": ["prompting", "llm"],
       "createdAt": "2027-01-09T10:00:00.000Z"
     },
     {
@@ -288,10 +263,7 @@
         "avatar": "/images/avatars/viktor-polishchuk.webp"
       },
       "coverImage": "/images/covers/m-10.webp",
-      "tags": [
-        "postgresql",
-        "sql"
-      ],
+      "tags": ["postgresql", "sql"],
       "createdAt": "2027-01-10T10:00:00.000Z"
     },
     {
@@ -315,10 +287,7 @@
         "avatar": "/images/avatars/kateryna-moroz.webp"
       },
       "coverImage": "/images/covers/m-11.webp",
-      "tags": [
-        "figma",
-        "handoff"
-      ],
+      "tags": ["figma", "handoff"],
       "createdAt": "2027-01-11T10:00:00.000Z"
     },
     {
@@ -342,10 +311,7 @@
         "avatar": "/images/avatars/artem-kuzmenko.webp"
       },
       "coverImage": "/images/covers/m-12.webp",
-      "tags": [
-        "ci-cd",
-        "github"
-      ],
+      "tags": ["ci-cd", "github"],
       "createdAt": "2027-01-12T10:00:00.000Z"
     },
     {
@@ -369,9 +335,7 @@
         "avatar": "/images/avatars/sofiia-pavlenko.webp"
       },
       "coverImage": "/images/covers/m-13.webp",
-      "tags": [
-        "a11y"
-      ],
+      "tags": ["a11y"],
       "createdAt": "2027-01-13T10:00:00.000Z"
     },
     {
@@ -395,10 +359,7 @@
         "avatar": "/images/avatars/maksym-rudenko.webp"
       },
       "coverImage": "/images/covers/m-14.webp",
-      "tags": [
-        "rag",
-        "vector-db"
-      ],
+      "tags": ["rag", "vector-db"],
       "createdAt": "2027-01-14T10:00:00.000Z"
     },
     {
@@ -422,10 +383,7 @@
         "avatar": "/images/avatars/bohdan-ivanenko.webp"
       },
       "coverImage": "/images/covers/m-15.webp",
-      "tags": [
-        "api",
-        "graphql"
-      ],
+      "tags": ["api", "graphql"],
       "createdAt": "2027-01-15T10:00:00.000Z"
     },
     {
@@ -449,10 +407,7 @@
         "avatar": "/images/avatars/oleksandra-zinchenko.webp"
       },
       "coverImage": "/images/covers/m-16.webp",
-      "tags": [
-        "career",
-        "growth"
-      ],
+      "tags": ["career", "growth"],
       "createdAt": "2027-01-16T10:00:00.000Z"
     },
     {
@@ -476,10 +431,7 @@
         "avatar": "/images/avatars/anna-tkach.webp"
       },
       "coverImage": "/images/covers/m-17.webp",
-      "tags": [
-        "motion",
-        "ui"
-      ],
+      "tags": ["motion", "ui"],
       "createdAt": "2027-01-17T10:00:00.000Z"
     },
     {
@@ -503,9 +455,7 @@
         "avatar": "/images/avatars/roman-oliinyk.webp"
       },
       "coverImage": "/images/covers/m-18.webp",
-      "tags": [
-        "kubernetes"
-      ],
+      "tags": ["kubernetes"],
       "createdAt": "2027-01-18T10:00:00.000Z"
     },
     {
@@ -529,10 +479,7 @@
         "avatar": "/images/avatars/pavlo-semenko.webp"
       },
       "coverImage": "/images/covers/m-19.webp",
-      "tags": [
-        "auth",
-        "security"
-      ],
+      "tags": ["auth", "security"],
       "createdAt": "2027-01-19T10:00:00.000Z"
     },
     {
@@ -556,11 +503,8 @@
         "avatar": "/images/avatars/veronika-lysenko.webp"
       },
       "coverImage": "/images/covers/m-20.webp",
-      "tags": [
-        "computer-vision"
-      ],
+      "tags": ["computer-vision"],
       "createdAt": "2027-01-20T10:00:00.000Z"
     }
-  ],
-  "registrations": []
+  ]
 }

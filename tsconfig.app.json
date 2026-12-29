@@ -26,5 +26,5 @@
     "resolveJsonModule": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "server/db.seed.json"]
+  "include": ["src"]
 }

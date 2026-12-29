@@ -1,4 +1,4 @@
-import seed from "../../server/db.seed.json";
+import seed from "./meetups.json";
 import type { Category, Meetup } from "@/types/meetup";
 
 export const categories = seed.categories as Category[];
