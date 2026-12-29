@@ -24,7 +24,9 @@ export async function getMeetups(query: MeetupsQuery) {
     searchParams.set("page", query.page);
   }
 
-  const res = await fetch(`${process.env.API_URL}/meetups?${searchParams}`);
+  const res = await fetch(`${process.env.API_URL}/meetups?${searchParams}`, {
+    headers: { Authorization: `Bearer ${process.env.API_TOKEN}` },
+  });
 
   if (!res.ok) {
     throw new Error("Failed to load meetups");
@@ -35,7 +37,9 @@ export async function getMeetups(query: MeetupsQuery) {
 }
 
 export async function getMeetupById(id: string) {
-  const res = await fetch(`${process.env.API_URL}/meetups/${id}`);
+  const res = await fetch(`${process.env.API_URL}/meetups/${id}`, {
+    headers: { Authorization: `Bearer ${process.env.API_TOKEN}` },
+  });
 
   if (res.status === 404) {
     return null;
@@ -52,7 +56,10 @@ export async function getMeetupById(id: string) {
 export async function createMeetup(payload: MeetupPayload) {
   const res = await fetch(`${process.env.API_URL}/meetups`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${process.env.API_TOKEN}`,
+    },
     body: JSON.stringify(payload),
   });
 
@@ -70,6 +77,7 @@ export async function createMeetup(payload: MeetupPayload) {
 export async function deleteMeetup(id: string) {
   const res = await fetch(`${process.env.API_URL}/meetups/${id}`, {
     method: "DELETE",
+    headers: { Authorization: `Bearer ${process.env.API_TOKEN}` },
   });
 
   if (!res.ok) {
