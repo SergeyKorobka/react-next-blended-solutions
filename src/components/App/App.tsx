@@ -21,14 +21,14 @@ export function App() {
 
   const counts = countBy(meetups, (meetup) => meetup.category);
 
-  const visibleMeetups = sortMeetups(
-    meetups.filter(
-      (meetup) =>
-        (category === "all" || meetup.category === category) &&
-        (!showSaved || savedIds.includes(meetup.id)),
-    ),
-    sort,
-  );
+  const filteredMeetups = meetups.filter((meetup) => {
+    const matchesCategory = category === "all" || meetup.category === category;
+    const matchesSaved = !showSaved || savedIds.includes(meetup.id);
+
+    return matchesCategory && matchesSaved;
+  });
+
+  const sortedMeetups = sortMeetups(filteredMeetups, sort);
 
   const toggleSave = (id: string) => {
     setSavedIds((prev) =>
@@ -73,9 +73,9 @@ export function App() {
           sort={sort}
           onSortChange={setSort}
         />
-        {visibleMeetups.length > 0 ? (
+        {filteredMeetups.length > 0 ? (
           <MeetupList
-            meetups={visibleMeetups}
+            meetups={sortedMeetups}
             savedIds={savedIds}
             joinedIds={joinedIds}
             onToggleSave={toggleSave}
