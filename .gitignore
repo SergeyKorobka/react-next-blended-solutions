@@ -28,6 +28,3 @@ dist-ssr
 
 # Agent reports
 REPORT.md
-
-# json-server
-server/db.json

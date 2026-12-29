@@ -5,7 +5,7 @@ type ErrorMessageProps = {
 };
 
 export function ErrorMessage({
-  text = "Не вдалося завантажити дані. Перевірте, чи запущено сервер, і спробуйте ще раз.",
+  text = "Не вдалося завантажити дані. Перевірте зʼєднання і спробуйте ще раз.",
 }: ErrorMessageProps) {
   return (
     <p className={styles.error} role="alert">
