@@ -9,8 +9,10 @@
 npm install
 ```
 
-2. Скопіюй `.env.example` у `.env.local`. Адресу бекенду візьми зі сторінки заняття в Notion і впиши в `API_URL`.
+2. Скопіюй `.env.example` у `.env.local`. Адреси бекенда й зображень у ньому вже вписані.
 3. `npm run dev`.
+
+Бекенд — [Meetly API](https://meetly-api.goit.study/docs): маршрути, поля й помилки описано у Swagger.
 
 Застосунок відкривається за адресою http://localhost:3000.
 

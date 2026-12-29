@@ -11,7 +11,7 @@ export default function MeetupsError({ retry }: MeetupsErrorProps) {
   return (
     <MessagePanel
       title="Щось пішло не так"
-      text="Не вдалося завантажити мітапи. Перевірте, чи запущено сервер, і спробуйте ще раз."
+      text="Не вдалося завантажити мітапи. Перевірте зʼєднання і спробуйте ще раз."
       role="alert"
     >
       <button className="button" type="button" onClick={retry}>
