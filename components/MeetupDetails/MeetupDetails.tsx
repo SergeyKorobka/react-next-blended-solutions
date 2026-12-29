@@ -29,7 +29,7 @@ export function MeetupDetails({ meetup }: MeetupDetailsProps) {
       <Image
         className={styles.cover}
         src={meetup.coverImage}
-        alt=""
+        alt={meetup.title}
         width={1200}
         height={630}
         sizes="(max-width: 800px) 100vw, 760px"
@@ -67,7 +67,7 @@ export function MeetupDetails({ meetup }: MeetupDetailsProps) {
             <Image
               className={styles.avatar}
               src={meetup.speaker.avatar}
-              alt=""
+              alt={meetup.speaker.name}
               width={56}
               height={56}
             />

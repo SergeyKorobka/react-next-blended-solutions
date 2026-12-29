@@ -12,7 +12,9 @@ type CategoryFilterProps = {
 export function CategoryFilter({ categories }: CategoryFilterProps) {
   const [category, setCategory] = useQueryState(
     "category",
-    parseAsString.withDefault("").withOptions({ shallow: false }),
+    parseAsString
+      .withDefault("")
+      .withOptions({ shallow: false, history: "push" }),
   );
   const [, setPage] = useQueryState(
     "page",

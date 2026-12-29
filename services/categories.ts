@@ -1,7 +1,7 @@
 import { cacheLife } from "next/cache";
 import type { Category } from "@/types/meetup";
 
-export async function getCategories() {
+export async function getCategories(): Promise<Category[]> {
   "use cache";
   cacheLife("hours");
 

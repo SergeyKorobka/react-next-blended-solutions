@@ -1,15 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import type { Metadata } from "next";
 import styles from "./page.module.css";
-
-export const metadata: Metadata = {
-  openGraph: {
-    title: "Знайди свою наступну зустріч",
-    description:
-      "Frontend, backend, AI, DevOps, дизайн і карʼєра — онлайн і офлайн IT-мітапи.",
-  },
-};
 
 export default function HomePage() {
   return (

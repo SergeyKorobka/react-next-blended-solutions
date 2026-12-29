@@ -20,7 +20,7 @@ export function MeetupCard({ meetup, preload = false }: MeetupCardProps) {
         <Image
           className={styles.image}
           src={meetup.coverImage}
-          alt=""
+          alt={meetup.title}
           width={1200}
           height={630}
           sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 380px"

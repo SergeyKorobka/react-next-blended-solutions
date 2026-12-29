@@ -17,7 +17,7 @@ function getSession(res: Response): Session {
   return { value: cookie.value, maxAge: cookie.maxAge };
 }
 
-export async function registerUser(values: AuthFormValues) {
+export async function registerUser(values: AuthFormValues): Promise<Session> {
   const res = await fetch(`${process.env.API_URL}/auth/register`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -34,7 +34,7 @@ export async function registerUser(values: AuthFormValues) {
   return getSession(res);
 }
 
-export async function loginUser(values: AuthFormValues) {
+export async function loginUser(values: AuthFormValues): Promise<Session> {
   const res = await fetch(`${process.env.API_URL}/auth/login`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },

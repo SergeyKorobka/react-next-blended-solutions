@@ -2,7 +2,7 @@ import { cookies } from "next/headers";
 import type { User } from "@/types/user";
 import type { MeetupsResponse } from "@/types/meetup";
 
-export async function getCurrentUser() {
+export async function getCurrentUser(): Promise<User | null> {
   const cookieStore = await cookies();
   const res = await fetch(`${process.env.API_URL}/users/me`, {
     headers: { Cookie: cookieStore.toString() },
@@ -20,7 +20,7 @@ export async function getCurrentUser() {
   return user;
 }
 
-export async function getMyMeetups(page?: string) {
+export async function getMyMeetups(page?: string): Promise<MeetupsResponse> {
   const searchParams = new URLSearchParams();
 
   if (page) {
