@@ -35,6 +35,7 @@ export function App() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [isCreateOpen, setIsCreateOpen] = useState(false);
 
+  // Зразок ефекту із запитом: категорії завантажуються один раз.
   useEffect(() => {
     const loadCategories = async () => {
       try {
@@ -87,12 +88,14 @@ export function App() {
     setQuery("");
   };
 
+  // Викликає форма створення, коли сервер зберіг мітап.
   const handleCreated = (meetup: Meetup) => {
     setMeetups((prev) => [meetup, ...prev]);
     setIsCreateOpen(false);
     toast.success(`Мітап «${meetup.title}» створено`);
   };
 
+  // Викликає вікно з деталями після реєстрації (додаткова задача).
   const handleRegistered = (meetupId: string, seatsLeft: number) => {
     setMeetups((prev) =>
       prev.map((meetup) =>
@@ -145,19 +148,19 @@ export function App() {
         />
         {isLoading && <Loader />}
         {isError && <ErrorMessage />}
-        {!isLoading && !isError && filteredMeetups.length > 0 && (
+        {!isLoading && !isError && filteredMeetups.length === 0 && (
+          <EmptyState
+            title="Нічого не знайдено"
+            text="Спробуйте інший запит чи категорію або вимкніть фільтр «Лише збережені»."
+          />
+        )}
+        {filteredMeetups.length > 0 && (
           <MeetupList
             meetups={filteredMeetups}
             savedIds={savedIds}
             joinedIds={joinedIds}
             onToggleSave={toggleSave}
             onOpen={setSelectedId}
-          />
-        )}
-        {!isLoading && !isError && filteredMeetups.length === 0 && (
-          <EmptyState
-            title="Нічого не знайдено"
-            text="Спробуйте інший запит чи категорію або вимкніть фільтр «Лише збережені»."
           />
         )}
       </main>

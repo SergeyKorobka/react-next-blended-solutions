@@ -15,16 +15,22 @@ type ErrorResponse = {
   message?: string;
 };
 
+// Дістає текст помилки з відповіді сервера. Якщо тексту немає, повертає запасний.
 async function getErrorMessage(res: Response, fallback: string) {
   const data: ErrorResponse = await res.json();
   return data.message ?? fallback;
 }
 
+// Зразок для решти функцій.
 export async function fetchCategories(): Promise<Category[]> {
-  const res = await fetch(`${apiUrl}/categories`);
+  const res = await fetch(`${apiUrl}/categories`, {
+    headers: { Authorization: `Bearer ${apiToken}` },
+  });
 
   if (!res.ok) {
-    throw new Error(`Request failed with status ${res.status}`);
+    throw new Error(
+      await getErrorMessage(res, "Не вдалося завантажити категорії"),
+    );
   }
 
   const categories: Category[] = await res.json();
@@ -47,7 +53,9 @@ export async function fetchMeetups(query: MeetupsQuery): Promise<Meetup[]> {
   });
 
   if (!res.ok) {
-    throw new Error(`Request failed with status ${res.status}`);
+    throw new Error(
+      await getErrorMessage(res, "Не вдалося завантажити мітапи"),
+    );
   }
 
   const data: MeetupsResponse = await res.json();
