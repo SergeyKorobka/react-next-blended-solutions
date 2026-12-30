@@ -1,16 +1,11 @@
 import styles from "./EmptyState.module.css";
 
-type EmptyStateProps = {
-  title: string;
-  text: string;
-};
-
-export function EmptyState({ title, text }: EmptyStateProps) {
+export function EmptyState() {
   return (
-    <div className={styles.empty} role="status">
+    <div className={styles.empty}>
       <p className={styles.code}>[]</p>
-      <h2 className={styles.title}>{title}</h2>
-      <p className={styles.text}>{text}</p>
+      <h2 className={styles.title}>Нічого не знайдено</h2>
+      <p className={styles.text}>Спробуйте змінити або скинути фільтр.</p>
     </div>
   );
 }
