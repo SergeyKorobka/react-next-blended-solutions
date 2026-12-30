@@ -1,8 +1,7 @@
 import { Suspense } from "react";
-import Link from "next/link";
-import { MeetupList } from "@/components/MeetupList/MeetupList";
 import { SearchBox } from "@/components/SearchBox/SearchBox";
 import { CategoryFilter } from "@/components/CategoryFilter/CategoryFilter";
+import { MeetupList } from "@/components/MeetupList/MeetupList";
 import { Pagination } from "@/components/Pagination/Pagination";
 import { MessagePanel } from "@/components/MessagePanel/MessagePanel";
 import { getMeetups } from "@/services/meetups";
@@ -30,36 +29,34 @@ async function MeetupsContent({ searchParams }: MeetupsContentProps) {
   const search = getSearchParam(query.search);
   const category = getSearchParam(query.category);
   const requestedPage = getSearchParam(query.page);
-  const filters = { search, category };
 
   const [{ meetups, page, totalPages, totalItems }, categories] =
     await Promise.all([
-      getMeetups({ ...filters, page: requestedPage }),
+      getMeetups({ search, category, page: requestedPage }),
       getCategories(),
     ]);
 
   return (
     <>
-      <div className={styles.filters}>
-        <SearchBox />
-        <CategoryFilter categories={categories} />
-      </div>
+      <SearchBox />
+      <CategoryFilter categories={categories} />
       <p className={styles.total}>Знайдено мітапів: {totalItems}</p>
       {meetups.length > 0 ? (
         <MeetupList meetups={meetups} />
       ) : (
         <MessagePanel
           title="Нічого не знайдено"
-          text="Спробуйте інший запит чи категорію або створіть свій мітап."
+          text="Спробуйте інший запит або категорію."
           role="status"
-        >
-          <Link className="button buttonPrimary" href="/meetups/new">
-            Створити мітап
-          </Link>
-        </MessagePanel>
+        />
       )}
-      {meetups.length > 0 && totalPages > 1 && (
-        <Pagination page={page} totalPages={totalPages} filters={filters} />
+      {totalPages > 1 && (
+        <Pagination
+          page={page}
+          totalPages={totalPages}
+          search={search}
+          category={category}
+        />
       )}
     </>
   );

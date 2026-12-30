@@ -10,35 +10,40 @@ type CategoryFilterProps = {
 };
 
 export function CategoryFilter({ categories }: CategoryFilterProps) {
-  const [category, setCategory] = useQueryState(
+  const [activeCategory, setActiveCategory] = useQueryState(
     "category",
-    parseAsString
-      .withDefault("")
-      .withOptions({ shallow: false, history: "push" }),
+    parseAsString.withDefault("").withOptions({ shallow: false }),
   );
   const [, setPage] = useQueryState(
     "page",
     parseAsString.withOptions({ shallow: false }),
   );
 
-  const selectCategory = (value: string) => {
-    setCategory(value || null);
+  const handleClick = (value: string | null) => {
+    setActiveCategory(value);
     setPage(null);
   };
 
-  const options = [{ id: "", name: "Усі" }, ...categories];
-
   return (
-    <div className={styles.filter} role="group" aria-label="Категорії">
-      {options.map((option) => (
+    <div className={styles.filter}>
+      <button
+        type="button"
+        className={clsx(styles.chip, activeCategory === "" && styles.active)}
+        onClick={() => handleClick(null)}
+      >
+        Усі
+      </button>
+      {categories.map((category) => (
         <button
-          key={option.id || "all"}
+          key={category.id}
           type="button"
-          className={clsx(styles.chip, category === option.id && styles.active)}
-          aria-pressed={category === option.id}
-          onClick={() => selectCategory(option.id)}
+          className={clsx(
+            styles.chip,
+            activeCategory === category.id && styles.active,
+          )}
+          onClick={() => handleClick(category.id)}
         >
-          {option.name}
+          {category.name}
         </button>
       ))}
     </div>

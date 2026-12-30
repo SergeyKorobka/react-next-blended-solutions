@@ -1,40 +1,22 @@
-export type CategoryId =
-  "frontend" | "backend" | "ai" | "devops" | "design" | "career";
+export type CategoryId = "frontend" | "backend" | "ai" | "devops" | "design";
 
 export type Category = {
   id: CategoryId;
   name: string;
 };
 
-export type MeetupFormat = "online" | "offline";
-
-export type Speaker = {
-  name: string;
-  role: string;
-  avatar: string | null;
-};
-
 export type Meetup = {
-  readonly id: string;
+  id: string;
   title: string;
   description: string;
   category: CategoryId;
-  format: MeetupFormat;
-  city: string | null;
-  address: string | null;
-  link: string | null;
   date: string;
-  time: string;
-  durationMin: number;
-  price: number;
-  capacity: number;
-  seatsLeft: number;
-  speaker: Speaker;
+  city: string;
   coverImage: string;
-  tags: string[];
-  isOwn: boolean;
-  createdAt: string;
+  isOwn: boolean; // мітап створили ви
 };
+
+export type NewMeetup = Omit<Meetup, "id" | "coverImage" | "isOwn">;
 
 export type MeetupsQuery = {
   search?: string;
@@ -45,14 +27,6 @@ export type MeetupsQuery = {
 export type MeetupsResponse = {
   meetups: Meetup[];
   page: number;
-  perPage: number;
-  totalItems: number;
   totalPages: number;
-};
-
-export type MeetupPayload = Omit<
-  Meetup,
-  "id" | "seatsLeft" | "coverImage" | "createdAt" | "isOwn" | "speaker"
-> & {
-  speaker: Omit<Speaker, "avatar">;
+  totalItems: number;
 };

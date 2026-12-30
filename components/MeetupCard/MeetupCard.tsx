@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { MapPin, Wifi } from "lucide-react";
+import { MapPin } from "lucide-react";
 import type { Meetup } from "@/types/meetup";
-import { formatDate, formatPrice } from "@/utils/format";
+import { formatDate } from "@/utils/formatDate";
 import styles from "./MeetupCard.module.css";
 
 type MeetupCardProps = {
@@ -9,47 +9,26 @@ type MeetupCardProps = {
 };
 
 export function MeetupCard({ meetup }: MeetupCardProps) {
-  const isSoldOut = meetup.seatsLeft === 0;
-  const isOnline = meetup.format === "online";
-
   return (
     <li className={styles.card}>
-      <div className={styles.cover}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- next/image підключимо на занятті 04 */}
-        <img
-          className={styles.image}
-          src={meetup.coverImage}
-          alt={meetup.title}
-          loading="lazy"
-        />
-        {isSoldOut && <span className={styles.badge}>Sold out</span>}
-        {meetup.isOwn && (
-          <span className={`${styles.badge} ${styles.ownBadge}`}>
-            Ваш мітап
-          </span>
-        )}
-      </div>
-
+      {/* eslint-disable-next-line @next/next/no-img-element -- next/image підключимо на занятті 04 */}
+      <img
+        className={styles.image}
+        src={meetup.coverImage}
+        alt={meetup.title}
+      />
       <div className={styles.body}>
-        <p className={styles.date}>{formatDate(meetup.date, meetup.time)}</p>
-        <h3 className={styles.title}>
+        <p className={styles.date}>{formatDate(meetup.date)}</p>
+        <h2 className={styles.title}>
           <Link className={styles.link} href={`/meetups/${meetup.id}`}>
             {meetup.title}
           </Link>
-        </h3>
-        <p className={styles.place}>
-          {isOnline ? (
-            <Wifi size={16} aria-hidden />
-          ) : (
-            <MapPin size={16} aria-hidden />
-          )}
-          {isOnline ? "Онлайн" : meetup.city}
+        </h2>
+        <p className={styles.description}>{meetup.description}</p>
+        <p className={styles.city}>
+          <MapPin size={16} aria-hidden />
+          {meetup.city}
         </p>
-
-        <div className={styles.footer}>
-          <p className={styles.speaker}>{meetup.speaker.name}</p>
-          <p className={styles.price}>{formatPrice(meetup.price)}</p>
-        </div>
       </div>
     </li>
   );

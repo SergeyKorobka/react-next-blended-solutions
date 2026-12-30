@@ -1,13 +1,7 @@
 import Link from "next/link";
-import {
-  ArrowLeft,
-  Clock,
-  Link as LinkIcon,
-  MapPin,
-  Ticket,
-} from "lucide-react";
+import { ArrowLeft, MapPin } from "lucide-react";
 import { DeleteButton } from "@/components/DeleteButton/DeleteButton";
-import { formatDate, formatPrice } from "@/utils/format";
+import { formatDate } from "@/utils/formatDate";
 import type { Meetup } from "@/types/meetup";
 import styles from "./MeetupDetails.module.css";
 
@@ -16,8 +10,6 @@ type MeetupDetailsProps = {
 };
 
 export function MeetupDetails({ meetup }: MeetupDetailsProps) {
-  const isOnline = meetup.format === "online";
-
   return (
     <article className={styles.details}>
       <Link className={styles.back} href="/meetups">
@@ -31,64 +23,14 @@ export function MeetupDetails({ meetup }: MeetupDetailsProps) {
         alt={meetup.title}
       />
       <div className={styles.content}>
-        <p className={styles.date}>{formatDate(meetup.date, meetup.time)}</p>
+        <p className={styles.date}>{formatDate(meetup.date)}</p>
         <h1 className={styles.title}>{meetup.title}</h1>
+        <p className={styles.city}>
+          <MapPin size={16} aria-hidden />
+          {meetup.city}
+        </p>
         <p className={styles.description}>{meetup.description}</p>
-
-        <ul className={styles.facts}>
-          <li className={styles.fact}>
-            <Clock size={16} aria-hidden />
-            {meetup.durationMin} хв
-          </li>
-          <li className={styles.fact}>
-            {isOnline ? (
-              <LinkIcon size={16} aria-hidden />
-            ) : (
-              <MapPin size={16} aria-hidden />
-            )}
-            {isOnline
-              ? "Онлайн-трансляція"
-              : `${meetup.city}, ${meetup.address}`}
-          </li>
-          <li className={styles.fact}>
-            <Ticket size={16} aria-hidden />
-            {formatPrice(meetup.price)} · місць: {meetup.seatsLeft} з{" "}
-            {meetup.capacity}
-          </li>
-        </ul>
-
-        <div className={styles.speaker}>
-          {meetup.speaker.avatar && (
-            // eslint-disable-next-line @next/next/no-img-element -- next/image підключимо на занятті 04
-            <img
-              className={styles.avatar}
-              src={meetup.speaker.avatar}
-              alt={meetup.speaker.name}
-              width={56}
-              height={56}
-            />
-          )}
-          <div>
-            <p className={styles.speakerName}>{meetup.speaker.name}</p>
-            <p className={styles.speakerRole}>{meetup.speaker.role}</p>
-          </div>
-        </div>
-
-        {meetup.tags.length > 0 && (
-          <ul className={styles.tags}>
-            {meetup.tags.map((tag) => (
-              <li key={tag} className={styles.tag}>
-                #{tag}
-              </li>
-            ))}
-          </ul>
-        )}
-
-        {meetup.isOwn && (
-          <div className={styles.actions}>
-            <DeleteButton meetupId={meetup.id} />
-          </div>
-        )}
+        {meetup.isOwn && <DeleteButton meetupId={meetup.id} />}
       </div>
     </article>
   );

@@ -1,32 +1,28 @@
 import type {
   Meetup,
-  MeetupPayload,
   MeetupsQuery,
   MeetupsResponse,
+  NewMeetup,
 } from "@/types/meetup";
-
-type ErrorResponse = {
-  message?: string;
-};
 
 export async function getMeetups(
   query: MeetupsQuery,
 ): Promise<MeetupsResponse> {
-  const searchParams = new URLSearchParams();
+  const params = new URLSearchParams();
 
   if (query.search) {
-    searchParams.set("search", query.search);
+    params.set("search", query.search);
   }
 
   if (query.category) {
-    searchParams.set("category", query.category);
+    params.set("category", query.category);
   }
 
   if (query.page) {
-    searchParams.set("page", query.page);
+    params.set("page", query.page);
   }
 
-  const res = await fetch(`${process.env.API_URL}/meetups?${searchParams}`, {
+  const res = await fetch(`${process.env.API_URL}/meetups?${params}`, {
     headers: { Authorization: `Bearer ${process.env.API_TOKEN}` },
   });
 
@@ -55,21 +51,19 @@ export async function getMeetupById(id: string): Promise<Meetup | null> {
   return meetup;
 }
 
-export async function createMeetup(payload: MeetupPayload): Promise<Meetup> {
+export async function createMeetup(newMeetup: NewMeetup): Promise<Meetup> {
   const res = await fetch(`${process.env.API_URL}/meetups`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${process.env.API_TOKEN}`,
     },
-    body: JSON.stringify(payload),
+    body: JSON.stringify(newMeetup),
   });
 
   if (!res.ok) {
-    const errorData: ErrorResponse = await res.json();
-    throw new Error(
-      errorData.message ?? "Не вдалося створити мітап. Спробуйте ще раз.",
-    );
+    const { message }: { message: string } = await res.json();
+    throw new Error(message);
   }
 
   const meetup: Meetup = await res.json();

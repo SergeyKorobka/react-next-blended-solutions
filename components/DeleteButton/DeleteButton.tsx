@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Trash2 } from "lucide-react";
 import { deleteMeetupAction } from "@/actions/meetups";
 
 type DeleteButtonProps = {
@@ -23,7 +22,6 @@ export function DeleteButton({ meetupId }: DeleteButtonProps) {
       disabled={isDeleting}
       onClick={handleClick}
     >
-      <Trash2 size={18} aria-hidden />
       {isDeleting ? "Видаляємо…" : "Видалити мітап"}
     </button>
   );

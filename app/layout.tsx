@@ -7,7 +7,7 @@ import { Footer } from "@/components/Footer/Footer";
 
 export const metadata: Metadata = {
   title: "Meetly — афіша IT-мітапів",
-  description: "Онлайн і офлайн IT-мітапи для розробників і дизайнерів",
+  description: "IT-мітапи для розробників і дизайнерів",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
