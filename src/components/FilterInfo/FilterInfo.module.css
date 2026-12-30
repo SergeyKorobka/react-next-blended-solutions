@@ -1,0 +1,18 @@
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  min-height: 40px;
+  color: var(--color-text-muted);
+}
+
+.reset {
+  padding: 4px 0;
+  border: none;
+  background-color: transparent;
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}

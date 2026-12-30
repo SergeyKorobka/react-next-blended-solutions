@@ -8,7 +8,7 @@ type SearchBarProps = {
 
 export function SearchBar({ onSubmit }: SearchBarProps) {
   const handleFormSubmit = (formData: FormData) => {
-    const query = String(formData.get("query") ?? "").trim();
+    const query = String(formData.get("query")).trim();
 
     if (!query) {
       toast.error("Введіть запит для пошуку");
@@ -19,18 +19,15 @@ export function SearchBar({ onSubmit }: SearchBarProps) {
   };
 
   return (
-    <form className={styles.form} action={handleFormSubmit} role="search">
-      <label className="visually-hidden" htmlFor="meetup-search">
-        Пошук мітапів
-      </label>
+    <form className={styles.form} action={handleFormSubmit}>
       <Search className={styles.icon} size={18} aria-hidden />
       <input
-        id="meetup-search"
         className={styles.input}
         type="text"
         name="query"
         autoComplete="off"
         placeholder="Пошук за назвою, наприклад React"
+        aria-label="Пошук мітапів"
       />
       <button className={styles.button} type="submit">
         Знайти

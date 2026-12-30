@@ -1,10 +1,39 @@
 import { useId } from "react";
-import { useForm, useWatch } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
 import { createMeetup } from "@/services/meetupsService";
 import type { Category, Meetup } from "@/types/meetup";
-import { meetupSchema, toNewMeetup } from "./meetupSchema";
 import styles from "./CreateMeetupForm.module.css";
+
+const meetupSchema = z.object({
+  title: z
+    .string()
+    .trim()
+    .min(5, { error: "Назва — від 5 до 100 символів" })
+    .max(100, { error: "Назва — від 5 до 100 символів" }),
+  description: z
+    .string()
+    .trim()
+    .min(20, { error: "Опис — від 20 до 1000 символів" })
+    .max(1000, { error: "Опис — від 20 до 1000 символів" }),
+  category: z.enum(["frontend", "backend", "ai", "devops", "design"], {
+    error: "Оберіть категорію",
+  }),
+  city: z
+    .string()
+    .trim()
+    .min(2, { error: "Місто — від 2 до 50 символів" })
+    .max(50, { error: "Місто — від 2 до 50 символів" }),
+  date: z
+    .string()
+    .min(1, { error: "Оберіть дату" })
+    .refine((date) => date >= new Date().toLocaleDateString("en-CA"), {
+      error: "Дата не може бути в минулому",
+    }),
+});
+
+type MeetupFormValues = z.infer<typeof meetupSchema>;
 
 type CreateMeetupFormProps = {
   categories: Category[];
@@ -22,45 +51,31 @@ export function CreateMeetupForm({
   const {
     register,
     handleSubmit,
-    control,
     setError,
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(meetupSchema),
     mode: "onTouched",
-    defaultValues: {
-      title: "",
-      description: "",
-      category: undefined,
-      format: "offline",
-      city: "",
-      address: "",
-      link: "",
-      date: "",
-      time: "19:00",
-      durationMin: 90,
-      price: 0,
-      capacity: 50,
-      speakerName: "",
-      speakerRole: "",
-    },
+    defaultValues: { title: "", description: "", city: "", date: "" },
   });
 
-  const format = useWatch({ control, name: "format" });
-
-  const handleFormSubmit = handleSubmit(async (values) => {
+  const handleFormSubmit = async (values: MeetupFormValues) => {
     try {
-      const meetup = await createMeetup(toNewMeetup(values));
+      const meetup = await createMeetup(values);
       onCreated(meetup);
     } catch (error) {
       setError("root", {
         message: error instanceof Error ? error.message : "Щось пішло не так",
       });
     }
-  });
+  };
 
   return (
-    <form className={styles.form} onSubmit={handleFormSubmit} noValidate>
+    <form
+      className={styles.form}
+      onSubmit={handleSubmit(handleFormSubmit)}
+      noValidate
+    >
       <h2 className={styles.title}>Новий мітап</h2>
 
       <div className="field">
@@ -71,7 +86,6 @@ export function CreateMeetupForm({
           id={`${fieldId}-title`}
           className="input"
           type="text"
-          aria-invalid={Boolean(errors.title)}
           {...register("title")}
         />
         {errors.title && <p className="fieldError">{errors.title.message}</p>}
@@ -84,7 +98,6 @@ export function CreateMeetupForm({
         <textarea
           id={`${fieldId}-description`}
           className="input"
-          aria-invalid={Boolean(errors.description)}
           {...register("description")}
         />
         {errors.description && (
@@ -92,200 +105,51 @@ export function CreateMeetupForm({
         )}
       </div>
 
-      <div className={styles.row}>
-        <div className="field">
-          <label className="label" htmlFor={`${fieldId}-category`}>
-            Категорія
-          </label>
-          <select
-            id={`${fieldId}-category`}
-            className="input"
-            aria-invalid={Boolean(errors.category)}
-            {...register("category")}
-          >
-            <option value="">Оберіть категорію</option>
-            {categories.map((category) => (
-              <option key={category.id} value={category.id}>
-                {category.name}
-              </option>
-            ))}
-          </select>
-          {errors.category && (
-            <p className="fieldError">{errors.category.message}</p>
-          )}
-        </div>
-
-        <fieldset className={styles.fieldset}>
-          <legend className="label">Формат</legend>
-          <div className={styles.radios}>
-            <label className={styles.radio}>
-              <input type="radio" value="offline" {...register("format")} />
-              Офлайн
-            </label>
-            <label className={styles.radio}>
-              <input type="radio" value="online" {...register("format")} />
-              Онлайн
-            </label>
-          </div>
-        </fieldset>
+      <div className="field">
+        <label className="label" htmlFor={`${fieldId}-category`}>
+          Категорія
+        </label>
+        <select
+          id={`${fieldId}-category`}
+          className="input"
+          {...register("category")}
+        >
+          <option value="">Оберіть категорію</option>
+          {categories.map((category) => (
+            <option key={category.id} value={category.id}>
+              {category.name}
+            </option>
+          ))}
+        </select>
+        {errors.category && (
+          <p className="fieldError">{errors.category.message}</p>
+        )}
       </div>
 
-      {format === "offline" && (
-        <div className={styles.row}>
-          <div className="field">
-            <label className="label" htmlFor={`${fieldId}-city`}>
-              Місто
-            </label>
-            <input
-              id={`${fieldId}-city`}
-              className="input"
-              type="text"
-              aria-invalid={Boolean(errors.city)}
-              {...register("city")}
-            />
-            {errors.city && <p className="fieldError">{errors.city.message}</p>}
-          </div>
-          <div className="field">
-            <label className="label" htmlFor={`${fieldId}-address`}>
-              Адреса
-            </label>
-            <input
-              id={`${fieldId}-address`}
-              className="input"
-              type="text"
-              aria-invalid={Boolean(errors.address)}
-              {...register("address")}
-            />
-            {errors.address && (
-              <p className="fieldError">{errors.address.message}</p>
-            )}
-          </div>
-        </div>
-      )}
-
-      {format === "online" && (
-        <div className="field">
-          <label className="label" htmlFor={`${fieldId}-link`}>
-            Посилання на трансляцію
-          </label>
-          <input
-            id={`${fieldId}-link`}
-            className="input"
-            type="url"
-            placeholder="https://"
-            aria-invalid={Boolean(errors.link)}
-            {...register("link")}
-          />
-          {errors.link && <p className="fieldError">{errors.link.message}</p>}
-        </div>
-      )}
-
-      <div className={styles.row}>
-        <div className="field">
-          <label className="label" htmlFor={`${fieldId}-date`}>
-            Дата
-          </label>
-          <input
-            id={`${fieldId}-date`}
-            className="input"
-            type="date"
-            aria-invalid={Boolean(errors.date)}
-            {...register("date")}
-          />
-          {errors.date && <p className="fieldError">{errors.date.message}</p>}
-        </div>
-        <div className="field">
-          <label className="label" htmlFor={`${fieldId}-time`}>
-            Час
-          </label>
-          <input
-            id={`${fieldId}-time`}
-            className="input"
-            type="time"
-            aria-invalid={Boolean(errors.time)}
-            {...register("time")}
-          />
-          {errors.time && <p className="fieldError">{errors.time.message}</p>}
-        </div>
-        <div className="field">
-          <label className="label" htmlFor={`${fieldId}-duration`}>
-            Тривалість, хв
-          </label>
-          <input
-            id={`${fieldId}-duration`}
-            className="input"
-            type="number"
-            aria-invalid={Boolean(errors.durationMin)}
-            {...register("durationMin")}
-          />
-          {errors.durationMin && (
-            <p className="fieldError">{errors.durationMin.message}</p>
-          )}
-        </div>
+      <div className="field">
+        <label className="label" htmlFor={`${fieldId}-city`}>
+          Місто або «Онлайн»
+        </label>
+        <input
+          id={`${fieldId}-city`}
+          className="input"
+          type="text"
+          {...register("city")}
+        />
+        {errors.city && <p className="fieldError">{errors.city.message}</p>}
       </div>
 
-      <div className={styles.row}>
-        <div className="field">
-          <label className="label" htmlFor={`${fieldId}-price`}>
-            Ціна, ₴ (0 — безкоштовно)
-          </label>
-          <input
-            id={`${fieldId}-price`}
-            className="input"
-            type="number"
-            aria-invalid={Boolean(errors.price)}
-            {...register("price")}
-          />
-          {errors.price && <p className="fieldError">{errors.price.message}</p>}
-        </div>
-        <div className="field">
-          <label className="label" htmlFor={`${fieldId}-capacity`}>
-            Кількість місць
-          </label>
-          <input
-            id={`${fieldId}-capacity`}
-            className="input"
-            type="number"
-            aria-invalid={Boolean(errors.capacity)}
-            {...register("capacity")}
-          />
-          {errors.capacity && (
-            <p className="fieldError">{errors.capacity.message}</p>
-          )}
-        </div>
-      </div>
-
-      <div className={styles.row}>
-        <div className="field">
-          <label className="label" htmlFor={`${fieldId}-speaker-name`}>
-            Спікер
-          </label>
-          <input
-            id={`${fieldId}-speaker-name`}
-            className="input"
-            type="text"
-            aria-invalid={Boolean(errors.speakerName)}
-            {...register("speakerName")}
-          />
-          {errors.speakerName && (
-            <p className="fieldError">{errors.speakerName.message}</p>
-          )}
-        </div>
-        <div className="field">
-          <label className="label" htmlFor={`${fieldId}-speaker-role`}>
-            Роль спікера
-          </label>
-          <input
-            id={`${fieldId}-speaker-role`}
-            className="input"
-            type="text"
-            aria-invalid={Boolean(errors.speakerRole)}
-            {...register("speakerRole")}
-          />
-          {errors.speakerRole && (
-            <p className="fieldError">{errors.speakerRole.message}</p>
-          )}
-        </div>
+      <div className="field">
+        <label className="label" htmlFor={`${fieldId}-date`}>
+          Дата
+        </label>
+        <input
+          id={`${fieldId}-date`}
+          className="input"
+          type="date"
+          {...register("date")}
+        />
+        {errors.date && <p className="fieldError">{errors.date.message}</p>}
       </div>
 
       {errors.root && <p className="formError">{errors.root.message}</p>}

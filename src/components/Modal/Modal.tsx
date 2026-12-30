@@ -4,12 +4,11 @@ import { X } from "lucide-react";
 import styles from "./Modal.module.css";
 
 type ModalProps = {
-  label: string;
   onClose: () => void;
   children: React.ReactNode;
 };
 
-export function Modal({ label, onClose, children }: ModalProps) {
+export function Modal({ onClose, children }: ModalProps) {
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -34,12 +33,7 @@ export function Modal({ label, onClose, children }: ModalProps) {
 
   return createPortal(
     <div className={styles.backdrop} onClick={handleBackdropClick}>
-      <div
-        className={styles.modal}
-        role="dialog"
-        aria-modal="true"
-        aria-label={label}
-      >
+      <div className={styles.modal} role="dialog" aria-modal="true">
         <button
           type="button"
           className={styles.closeButton}

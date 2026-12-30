@@ -14,11 +14,10 @@ export function CategoryFilter({
   onChange,
 }: CategoryFilterProps) {
   return (
-    <div className={styles.filter} role="group" aria-label="Категорії">
+    <div className={styles.filter}>
       <button
         type="button"
         className={clsx(styles.chip, value === "all" && styles.active)}
-        aria-pressed={value === "all"}
         onClick={() => onChange("all")}
       >
         Усі
@@ -28,7 +27,6 @@ export function CategoryFilter({
           key={category.id}
           type="button"
           className={clsx(styles.chip, value === category.id && styles.active)}
-          aria-pressed={value === category.id}
           onClick={() => onChange(category.id)}
         >
           {category.name}

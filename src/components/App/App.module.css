@@ -32,21 +32,3 @@
   max-width: 560px;
   color: var(--color-text-muted);
 }
-
-.searchInfo {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  color: var(--color-text-muted);
-}
-
-.reset {
-  padding: 0;
-  border: none;
-  background: none;
-  color: var(--color-accent-text);
-  font-family: var(--font-mono);
-  text-decoration: underline;
-  cursor: pointer;
-}

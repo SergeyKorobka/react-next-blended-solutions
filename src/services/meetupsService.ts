@@ -1,78 +1,53 @@
 import type {
   Category,
+  CategoryFilterValue,
   Meetup,
-  MeetupsQuery,
-  MeetupsResponse,
   NewMeetup,
-  NewRegistration,
-  RegistrationResponse,
 } from "@/types/meetup";
 
 const apiUrl = import.meta.env.VITE_API_URL;
-const apiToken = import.meta.env.VITE_API_TOKEN;
 
-type ErrorResponse = {
-  message?: string;
+type MeetupsResponse = {
+  meetups: Meetup[];
 };
 
-// Дістає текст помилки з відповіді сервера. Якщо тексту немає, повертає запасний.
-async function getErrorMessage(res: Response, fallback: string) {
-  const data: ErrorResponse = await res.json();
-  return data.message ?? fallback;
-}
-
-// Зразок для решти функцій.
 export async function fetchCategories(): Promise<Category[]> {
-  const res = await fetch(`${apiUrl}/categories`, {
-    headers: { Authorization: `Bearer ${apiToken}` },
-  });
+  const res = await fetch(`${apiUrl}/categories`);
 
   if (!res.ok) {
-    throw new Error(
-      await getErrorMessage(res, "Не вдалося завантажити категорії"),
-    );
+    throw new Error(`Request failed with status ${res.status}`);
   }
 
   const categories: Category[] = await res.json();
   return categories;
 }
 
-export async function fetchMeetups(query: MeetupsQuery): Promise<Meetup[]> {
-  const params = new URLSearchParams({ perPage: "24", sort: query.sort });
+export async function fetchMeetups(
+  category: CategoryFilterValue,
+  search: string,
+): Promise<Meetup[]> {
+  const params = new URLSearchParams({ perPage: "24" });
 
-  if (query.search) {
-    params.set("search", query.search);
+  if (category !== "all") {
+    params.set("category", category);
   }
 
-  if (query.category !== "all") {
-    params.set("category", query.category);
+  if (search) {
+    params.set("search", search);
   }
 
   const res = await fetch(`${apiUrl}/meetups?${params}`, {
-    headers: { Authorization: `Bearer ${apiToken}` },
+    headers: {
+      Authorization: `Bearer ${import.meta.env.VITE_API_TOKEN}`,
+    },
   });
 
   if (!res.ok) {
-    throw new Error(
-      await getErrorMessage(res, "Не вдалося завантажити мітапи"),
-    );
+    throw new Error(`Request failed with status ${res.status}`);
   }
 
   const data: MeetupsResponse = await res.json();
   return data.meetups;
-}
-
-export async function fetchMeetupById(id: string): Promise<Meetup> {
-  const res = await fetch(`${apiUrl}/meetups/${id}`, {
-    headers: { Authorization: `Bearer ${apiToken}` },
-  });
-
-  if (!res.ok) {
-    throw new Error(await getErrorMessage(res, "Не вдалося завантажити мітап"));
-  }
-
-  const meetup: Meetup = await res.json();
-  return meetup;
 }
 
 export async function createMeetup(meetup: NewMeetup): Promise<Meetup> {
@@ -80,36 +55,16 @@ export async function createMeetup(meetup: NewMeetup): Promise<Meetup> {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${apiToken}`,
+      Authorization: `Bearer ${import.meta.env.VITE_API_TOKEN}`,
     },
     body: JSON.stringify(meetup),
   });
 
   if (!res.ok) {
-    throw new Error(await getErrorMessage(res, "Не вдалося створити мітап"));
+    const { message }: { message: string } = await res.json();
+    throw new Error(message);
   }
 
-  const created: Meetup = await res.json();
-  return created;
-}
-
-export async function createRegistration(
-  meetupId: string,
-  registration: NewRegistration,
-): Promise<RegistrationResponse> {
-  const res = await fetch(`${apiUrl}/meetups/${meetupId}/registrations`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${apiToken}`,
-    },
-    body: JSON.stringify(registration),
-  });
-
-  if (!res.ok) {
-    throw new Error(await getErrorMessage(res, "Не вдалося зареєструватися"));
-  }
-
-  const data: RegistrationResponse = await res.json();
-  return data;
+  const createdMeetup: Meetup = await res.json();
+  return createdMeetup;
 }

@@ -1,15 +1,10 @@
 import styles from "./ErrorMessage.module.css";
 
-type ErrorMessageProps = {
-  text?: string;
-};
-
-export function ErrorMessage({
-  text = "Не вдалося завантажити дані. Перевірте зʼєднання і спробуйте ще раз.",
-}: ErrorMessageProps) {
+export function ErrorMessage() {
   return (
     <p className={styles.error} role="alert">
-      <span className={styles.code}>Error:</span> {text}
+      <span className={styles.code}>Error:</span> Не вдалося завантажити мітапи.
+      Спробуйте ще раз.
     </p>
   );
 }
