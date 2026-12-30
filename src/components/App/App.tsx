@@ -94,6 +94,7 @@ export function App() {
         />
         <FilterInfo
           count={meetups.length}
+          search={search}
           canReset={category !== "all" || search !== ""}
           onReset={resetFilters}
         />
