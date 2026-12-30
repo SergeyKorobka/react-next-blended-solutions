@@ -30,14 +30,11 @@ export async function registerAction(values: unknown) {
     await saveSession(session);
   } catch (error) {
     return {
-      error:
-        error instanceof Error
-          ? error.message
-          : "Не вдалося зареєструватися. Спробуйте ще раз.",
+      error: error instanceof Error ? error.message : "Щось пішло не так",
     };
   }
 
-  redirect("/my");
+  redirect("/meetups");
 }
 
 export async function loginAction(values: unknown) {
@@ -52,14 +49,11 @@ export async function loginAction(values: unknown) {
     await saveSession(session);
   } catch (error) {
     return {
-      error:
-        error instanceof Error
-          ? error.message
-          : "Не вдалося увійти. Спробуйте ще раз.",
+      error: error instanceof Error ? error.message : "Щось пішло не так",
     };
   }
 
-  redirect("/my");
+  redirect("/meetups");
 }
 
 export async function logoutAction() {

@@ -1,34 +1,31 @@
 import { cookies } from "next/headers";
 import type {
   Meetup,
-  MeetupPayload,
   MeetupsQuery,
   MeetupsResponse,
+  NewMeetup,
 } from "@/types/meetup";
-
-type ErrorResponse = {
-  message?: string;
-};
 
 export async function getMeetups(
   query: MeetupsQuery,
 ): Promise<MeetupsResponse> {
-  const searchParams = new URLSearchParams();
+  const params = new URLSearchParams();
 
   if (query.search) {
-    searchParams.set("search", query.search);
+    params.set("search", query.search);
   }
 
   if (query.category) {
-    searchParams.set("category", query.category);
+    params.set("category", query.category);
   }
 
   if (query.page) {
-    searchParams.set("page", query.page);
+    params.set("page", query.page);
   }
 
   const cookieStore = await cookies();
-  const res = await fetch(`${process.env.API_URL}/meetups?${searchParams}`, {
+
+  const res = await fetch(`${process.env.API_URL}/meetups?${params}`, {
     headers: { Cookie: cookieStore.toString() },
   });
 
@@ -42,6 +39,7 @@ export async function getMeetups(
 
 export async function getMeetupById(id: string): Promise<Meetup | null> {
   const cookieStore = await cookies();
+
   const res = await fetch(`${process.env.API_URL}/meetups/${id}`, {
     headers: { Cookie: cookieStore.toString() },
   });
@@ -58,49 +56,30 @@ export async function getMeetupById(id: string): Promise<Meetup | null> {
   return meetup;
 }
 
-export async function createMeetup(payload: MeetupPayload): Promise<Meetup> {
+export async function createMeetup(newMeetup: NewMeetup): Promise<Meetup> {
   const cookieStore = await cookies();
+
   const res = await fetch(`${process.env.API_URL}/meetups`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       Cookie: cookieStore.toString(),
     },
-    body: JSON.stringify(payload),
+    body: JSON.stringify(newMeetup),
   });
 
   if (!res.ok) {
-    const errorData: ErrorResponse = await res.json();
-    throw new Error(
-      errorData.message ?? "Не вдалося створити мітап. Спробуйте ще раз.",
-    );
+    const { message }: { message: string } = await res.json();
+    throw new Error(message);
   }
 
   const meetup: Meetup = await res.json();
   return meetup;
 }
 
-export async function updateMeetup(id: string, payload: MeetupPayload) {
-  const cookieStore = await cookies();
-  const res = await fetch(`${process.env.API_URL}/meetups/${id}`, {
-    method: "PATCH",
-    headers: {
-      "Content-Type": "application/json",
-      Cookie: cookieStore.toString(),
-    },
-    body: JSON.stringify(payload),
-  });
-
-  if (!res.ok) {
-    const errorData: ErrorResponse = await res.json();
-    throw new Error(
-      errorData.message ?? "Не вдалося зберегти мітап. Спробуйте ще раз.",
-    );
-  }
-}
-
 export async function deleteMeetup(id: string) {
   const cookieStore = await cookies();
+
   const res = await fetch(`${process.env.API_URL}/meetups/${id}`, {
     method: "DELETE",
     headers: { Cookie: cookieStore.toString() },

@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "@wrksz/themes/next";
+import { NuqsAdapter } from "nuqs/adapters/next/app";
 import "modern-normalize/modern-normalize.css";
 import "./globals.css";
 import { Header } from "@/components/Header/Header";
 import { Footer } from "@/components/Footer/Footer";
-import { ThemeWrapper } from "@/components/ThemeWrapper/ThemeWrapper";
 
 const inter = Inter({
   subsets: ["latin", "cyrillic"],
@@ -24,8 +23,7 @@ export const metadata: Metadata = {
     default: "Meetly — афіша IT-мітапів",
     template: "%s · Meetly",
   },
-  description:
-    "Онлайн і офлайн IT-мітапи: frontend, backend, AI, DevOps, дизайн і карʼєра.",
+  description: "IT-мітапи для розробників і дизайнерів",
   openGraph: {
     siteName: "Meetly",
     images: [{ url: "/og.jpg", width: 1200, height: 630 }],
@@ -36,17 +34,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="uk"
-      className={`${inter.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
+      className={`${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body>
         <NuqsAdapter>
           <ThemeProvider attribute="data-theme" defaultTheme="dark">
-            <ThemeWrapper>
-              <Header />
-              <main>{children}</main>
-              <Footer />
-            </ThemeWrapper>
+            <Header />
+            <main>{children}</main>
+            <Footer />
           </ThemeProvider>
         </NuqsAdapter>
       </body>

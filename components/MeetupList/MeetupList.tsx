@@ -9,8 +9,8 @@ type MeetupListProps = {
 export function MeetupList({ meetups }: MeetupListProps) {
   return (
     <ul className={styles.list}>
-      {meetups.map((meetup, index) => (
-        <MeetupCard key={meetup.id} meetup={meetup} preload={index === 0} />
+      {meetups.map((meetup) => (
+        <MeetupCard key={meetup.id} meetup={meetup} />
       ))}
     </ul>
   );

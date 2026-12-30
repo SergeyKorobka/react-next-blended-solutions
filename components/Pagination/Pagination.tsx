@@ -1,45 +1,45 @@
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import type { MeetupsQuery } from "@/types/meetup";
 import styles from "./Pagination.module.css";
 
 type PaginationProps = {
   page: number;
   totalPages: number;
-  filters: Omit<MeetupsQuery, "page">;
+  search?: string;
+  category?: string;
 };
 
-export function Pagination({ page, totalPages, filters }: PaginationProps) {
+export function Pagination({
+  page,
+  totalPages,
+  search,
+  category,
+}: PaginationProps) {
   const getPageUrl = (pageNumber: number) => {
     const params = new URLSearchParams();
 
-    for (const [key, value] of Object.entries(filters)) {
-      if (value) {
-        params.set(key, value);
-      }
+    if (search) {
+      params.set("search", search);
     }
 
-    if (pageNumber > 1) {
-      params.set("page", String(pageNumber));
+    if (category) {
+      params.set("category", category);
     }
 
-    const queryString = params.toString();
+    params.set("page", String(pageNumber));
 
-    return queryString ? `/meetups?${queryString}` : "/meetups";
+    return `/meetups?${params}`;
   };
 
   return (
     <nav className={styles.pagination} aria-label="Сторінки">
       {page > 1 ? (
         <Link className="button" href={getPageUrl(page - 1)}>
-          <ChevronLeft size={18} aria-hidden />
           Назад
         </Link>
       ) : (
-        <a className="button" role="link" aria-disabled="true">
-          <ChevronLeft size={18} aria-hidden />
+        <button type="button" className="button" disabled>
           Назад
-        </a>
+        </button>
       )}
       <p className={styles.info}>
         <strong>{page}</strong> / {totalPages}
@@ -47,13 +47,11 @@ export function Pagination({ page, totalPages, filters }: PaginationProps) {
       {page < totalPages ? (
         <Link className="button" href={getPageUrl(page + 1)}>
           Далі
-          <ChevronRight size={18} aria-hidden />
         </Link>
       ) : (
-        <a className="button" role="link" aria-disabled="true">
+        <button type="button" className="button" disabled>
           Далі
-          <ChevronRight size={18} aria-hidden />
-        </a>
+        </button>
       )}
     </nav>
   );

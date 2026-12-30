@@ -1,8 +1,8 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import { MeetupForm } from "@/components/MeetupForm/MeetupForm";
 import { MessagePanel } from "@/components/MessagePanel/MessagePanel";
 import { getCategories } from "@/services/categories";
-import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Новий мітап",
@@ -21,5 +21,5 @@ export default function NewMeetupPage() {
 async function NewMeetupContent() {
   const categories = await getCategories();
 
-  return <MeetupForm title="Новий мітап" categories={categories} />;
+  return <MeetupForm categories={categories} />;
 }

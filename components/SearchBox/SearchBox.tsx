@@ -1,12 +1,10 @@
 "use client";
 
-import { useId } from "react";
 import { Search } from "lucide-react";
 import { debounce, parseAsString, useQueryState } from "nuqs";
 import styles from "./SearchBox.module.css";
 
 export function SearchBox() {
-  const id = useId();
   const [search, setSearch] = useQueryState(
     "search",
     parseAsString.withDefault("").withOptions({ shallow: false }),
@@ -23,15 +21,12 @@ export function SearchBox() {
 
   return (
     <div className={styles.box}>
-      <label className="visually-hidden" htmlFor={id}>
-        Пошук мітапів
-      </label>
       <Search className={styles.icon} size={18} aria-hidden />
       <input
         className={`input ${styles.input}`}
-        id={id}
         type="search"
         placeholder="Пошук за назвою, наприклад React"
+        aria-label="Пошук мітапів"
         value={search}
         onChange={handleChange}
       />

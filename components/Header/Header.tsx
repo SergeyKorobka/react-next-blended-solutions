@@ -11,7 +11,6 @@ export function Header() {
     <nav className={styles.nav} aria-label="Головна навігація">
       <span className={styles.navFallback}>Головна</span>
       <span className={styles.navFallback}>Мітапи</span>
-      <span className={styles.navFallback}>Мої мітапи</span>
     </nav>
   );
 
@@ -26,7 +25,6 @@ export function Header() {
           <nav className={styles.nav} aria-label="Головна навігація">
             <NavLink href="/">Головна</NavLink>
             <NavLink href="/meetups">Мітапи</NavLink>
-            <NavLink href="/my">Мої мітапи</NavLink>
           </nav>
         </Suspense>
         <div className={styles.actions}>

@@ -1,9 +1,9 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MeetupDetails } from "@/components/MeetupDetails/MeetupDetails";
 import { MessagePanel } from "@/components/MessagePanel/MessagePanel";
 import { getMeetupById } from "@/services/meetups";
-import type { Metadata } from "next";
 
 export async function generateMetadata({
   params,
