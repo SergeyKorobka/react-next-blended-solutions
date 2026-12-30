@@ -19,7 +19,11 @@ export function App() {
   const [joinedIds, setJoinedIds] = useState<string[]>([]);
   const [sort, setSort] = useState<SortOption>("date");
 
-  const counts = countBy(meetups, (meetup) => meetup.category);
+  const meetupsToCount = showSaved
+    ? meetups.filter((meetup) => savedIds.includes(meetup.id))
+    : meetups;
+
+  const counts = countBy(meetupsToCount, (meetup) => meetup.category);
 
   const filteredMeetups = meetups.filter((meetup) => {
     const matchesCategory = category === "all" || meetup.category === category;
@@ -63,7 +67,7 @@ export function App() {
         <CategoryFilter
           categories={categories}
           counts={counts}
-          total={meetups.length}
+          total={meetupsToCount.length}
           value={category}
           onChange={setCategory}
         />
